@@ -2,7 +2,7 @@
 
 ngspice does not fail loudly on broken circuits: it clamps a 0-ohm short to 1e-12,
 or falls back to other solving methods on a floating node, and still prints
-numbers (see spice_playground/). So "it simulated" says little. These checks look
+numbers. So "it simulated" says little. These checks look
 at the circuit's structure instead.
 
 At DC: capacitors are open circuits and inductors are short circuits.

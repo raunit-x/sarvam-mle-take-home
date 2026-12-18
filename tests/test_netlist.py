@@ -24,7 +24,7 @@ def test_strict_rejects(text):
     ("1M", 1e-3), ("1MHz", 1e-3), ("1F", 1e-15), ("100uF", 1e-4), ("10V", 10.0),
 ])
 def test_spice_reader_matches_ngspice(text, val):
-    # These match what ngspice did in spice_playground/traps.cir.
+    # These match what ngspice itself reads for each value.
     assert parse_value_spice(text) == pytest.approx(val)
 
 

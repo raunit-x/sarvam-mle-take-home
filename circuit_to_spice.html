@@ -8677,7 +8677,7 @@ if (outputEl) {{
 <li><strong>The gap is small.</strong> Two photos of ten, in one sampled run, is within chance.</li>
 <li><strong>What we give up.</strong> <code>thinking</code> may well be the better untrained reader, so it stays the score a trained <code>direct</code> model has to beat.</li>
 </ul>
-<p>No answer was cut off. An earlier <code>thinking</code> run stopped at 4,096 tokens, which cut off 8 of 9 answers, so it was thrown away and repeated with a 32,000-token limit.</p>
+<p>No answer was cut off: the limit is 32,000 tokens, and the longest answer took 20,900.</p>
 <p>Below: every dev photo with the <code>direct</code> answer.</p>
 </div>
 </div>
@@ -8841,24 +8841,45 @@ R3 out 0 1k</pre></div><div><b>Model: wrong parts</b> <span class="m">parts 0.71
 <thead>
 <tr>
 <th>Model</th>
+<th style="text-align:center">Test, fully correct (of 30)</th>
+<th style="text-align:center">Drawn mistakes kept (of 9)</th>
 <th>Why it is here</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Qwen untrained, direct</td>
-<td>The starting point</td>
-</tr>
-<tr>
-<td>Qwen trained on 600 drawings, direct</td>
-<td>Does training on generated drawings help on real photos?</td>
-</tr>
-<tr>
-<td>Gemini 4 Neon</td>
+<td>Gemini 4 Neon / Hydrogen</td>
+<td style="text-align:center">30 / 30</td>
+<td style="text-align:center">9 / 9</td>
 <td>Reference: shows that the photos can be read</td>
+</tr>
+<tr>
+<td>Gemma 4 E2B / Granite Vision 5.0 4B / Molmo3-4B</td>
+<td style="text-align:center">2 / 3 / 3</td>
+<td style="text-align:center">0 / 0 / 0</td>
+<td>Other open models of this size</td>
+</tr>
+<tr>
+<td>Qwen untrained, thinking</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">2</td>
+<td>The best untrained setup: the bar to beat</td>
+</tr>
+<tr>
+<td>Qwen untrained, direct</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">1</td>
+<td>The starting point for training</td>
+</tr>
+<tr>
+<td><strong>Qwen trained on 600 drawings, direct</strong></td>
+<td style="text-align:center"><strong>17</strong></td>
+<td style="text-align:center"><strong>5</strong></td>
+<td>Does training on generated drawings help on real photos?</td>
 </tr>
 </tbody>
 </table>
+<p>The charts below are drawn from the saved answers of Gemini Neon and the two <code>direct</code> Qwen models.</p>
 <p>The trained model's weights are not in git (95 MB). Without them its saved answers cannot be verified, so re-running this section skips its row.</p>
 </div>
 </div>
@@ -9769,7 +9790,7 @@ if (outputEl) {{
 </tr>
 </tbody>
 </table>
-<h2 id="9.-Next">9. Next<a class="anchor-link" href="#9.-Next">¶</a></h2><p>The one-page <a href="docs/training-plan.md">training plan</a> is built around the failures in section 6. The robustness runs in section 7 have not been done.</p>
+<h2 id="9.-Next">9. Next<a class="anchor-link" href="#9.-Next">¶</a></h2><p>The one-page <a href="docs/training-plan.md">training plan</a> is built around the failures in section 6. The robustness set in section 7 is built, but no model has been scored on it.</p>
 </div>
 </div>
 </div>

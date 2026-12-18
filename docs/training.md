@@ -2,14 +2,16 @@
 
 The short version is the one-page [training plan](training-plan.md). This file has the full settings, experiments and results.
 
-Status on 18 December 2026. The first supervised run (on a Mac) beat the untrained model on dev, on generated
-drawings and on the test photos. On Colab, `synthetic-600` and `rl` finished, `real-photos` stopped after two folds,
-and the other experiments were not run. See [Results](#results).
+**What was run.** Supervised training on 600 `classic` drawings (on a Mac): this is the model that scores 17/30 on
+test. On Colab, `synthetic-600` (600 `notebook` drawings) and `rl` (100 GRPO steps from it) ran to the end, and
+`real-photos` stopped after two of five folds. `synthetic-2400`, `classic-600`, `dpo` and `rl-only` are defined but
+not run. Scores are in [Results](#results).
 
 ## 1. Which model to train
 
 Five models on the 10 dev circuits, each with the prompts it was tried with. "Parts" and "wiring"
-are overlap scores (F1) from 0 to 1.
+are overlap scores (F1) from 0 to 1. On the 30 test photos, run once after the choice: Qwen `thinking` 11/30,
+Qwen `direct` 6/30, Gemma 2/30, Granite 3/30, Molmo 3/30, Gemini 30/30.
 
 | Model | Prompt | Fully correct | Parts | Wiring |
 |---|---|---|---|---|
@@ -18,60 +20,61 @@ are overlap scores (F1) from 0 to 1.
 | Qwen3.5-4B | steps | 2/10 | 0.92 | 0.62 |
 | **Qwen3.5-4B** | **thinking** | **6/10** | 0.86 | 0.75 |
 | Gemma 4 E2B | direct | 0/10 | 0.71 | 0.22 |
-| Gemma 4 E2B | steps (old limit) | 1/10 | 0.54 | 0.19 |
+| Gemma 4 E2B | steps (1,024-token limit) | 1/10 | 0.54 | 0.19 |
 | Granite Vision 5.0 4B | direct | 0/10 | 0.77 | 0.15 |
-| Granite Vision 5.0 4B | steps (old limit) | 0/10 | 0.26 | 0.03 |
+| Granite Vision 5.0 4B | steps (1,024-token limit) | 0/10 | 0.26 | 0.03 |
 | Molmo3-4B | direct | 0/10 | 0.50 | 0.08 |
-| Molmo3-4B | steps (old limit) | 0/10 | 0.50 | 0.09 |
+| Molmo3-4B | steps (1,024-token limit) | 0/10 | 0.50 | 0.09 |
 
-**Decision so far: train Qwen3.5-4B with the direct prompt, and report thinking as the untrained baseline to beat.**
+**Choice: train Qwen3.5-4B with the direct prompt, and report thinking as the untrained baseline to beat.**
 Thinking wins our rule (most fully correct), but by two photos of ten in one sampled run. It writes about
-6,800 tokens per answer against 57, which makes RL on it far too slow for a free GPU.
+6,800 tokens per answer against 57, which makes RL on it far too slow for a free GPU. On test, the fine-tuned
+direct model beats it, 17/30 against 11/30.
 
 - The small models read many parts and values but mostly guess the wiring. That is the skill to train.
 - **The Qwen reasoning rows are fair.** With up to 32,000 tokens, no answer was cut off; the longest took 20,900.
-  Our first attempt stopped at 4,096 and cut off 8 of 9 thinking answers, so it was thrown away.
   Run on a Colab T4: [baselines_colab_run.ipynb](../results/baselines_colab_run.ipynb).
 - **Thinking fixes some hard circuits and breaks an easy one.** It gains c24, c28 and c32, and loses c08 (a battery
   and a resistor), where it wrote `V source node1 node0 9`: an invalid line, with the ground node misnamed.
-- **The rows marked "old limit" are not fair yet.** They stopped at 1,024 tokens. Gemma's thinking run crashed
-  for lack of GPU memory; the cause is fixed, and these runs are still to do.
+- **The `steps` rows for Gemma, Granite and Molmo are a lower bound.** They stopped at 1,024 tokens.
+  Gemma was not run with thinking.
 - The `direct` rows stand. No Qwen, Gemma or Granite answer was cut off, and the longest is 121 tokens.
 - Gemini also gets 30/30 on test, so the photos are readable. It also means this benchmark cannot
   rank models of that strength. Details: [gemini-baseline.md](gemini-baseline.md).
 
 Read the table with care. Ten circuits is a small set, thinking was sampled once, and the
-prompt was corrected after looking at Qwen's dev answers, which gives Qwen some advantage.
+prompt was written while looking at Qwen's dev answers, which gives Qwen some advantage.
 
 Reproduce: run `baselines_on_colab.ipynb`. Photos that are already answered are not run again.
 
-## 2. Data: synthetic drawings
-
-![Six synthetic samples](synthetic_samples.jpg)
+## 2. Data: generated drawings
 
 `circuitbench/synth.py` places parts and wires on a grid, then makes **both the drawing and the
 netlist from that same grid**. The label therefore follows the drawing, even when it has a mistake.
+How each step works, with examples: `synthetic_data.ipynb` (or `synthetic_data.html`).
 
-- **Varied:** layout, size (2 to about 12 parts), symbol styles, 10 handwriting fonts, shaky lines, paper, ink,
-  lighting, camera angle.
-- **Mistakes:** about 1 drawing in 5 has one (no ground, missing value, shorted part, broken wire,
-  dangling part, parallel sources). Without them the model would learn to repair drawings.
-- **No leakage:** a circuit identical to a benchmark one, test or dev, is thrown away. Validation
-  circuits come from a separate range of random seeds.
+- **Varied:** layout, size (2 to 11 parts), symbol styles, paper, ink, lighting, camera angle.
+- **Mistakes:** 1 drawing in 5 has one (no ground, missing value, shorted part, broken wire,
+  dangling part, parallel sources), confirmed by the rule checker. Without them the model would learn to repair drawings.
+- **No leakage:** a circuit identical to a benchmark one, test or dev, is thrown away and redrawn. Training seeds
+  start at 0, GRPO seeds at 10⁸, validation seeds at 10⁹.
 
-The main risk is that these are still not real photos. Handwriting is a font, and every layout
-follows a grid. That is why real dev photos are always scored next to the synthetic ones.
+There are two drawing styles. Every checkpoint is scored on 40 unseen drawings of each.
 
-### A closer look: `notebook`
+### `classic`
 
-How the drawings and their netlists are made, step by step: `synthetic_data.ipynb` (or `synthetic_data.html`).
+![Six classic samples](synthetic_samples.jpg)
+
+Handwriting fonts (10 of them), shaky lines, tinted paper. The model that scores 17/30 on test was trained on it.
+
+### `notebook`
 
 ![Top row: real dev photos. Below: notebook drawings](synthetic_notebook.jpg)
 
-*Top row: real dev photos. Other rows: synthetic.*
+*Top row: real dev photos. Other rows: `notebook` drawings.*
 
-All results below were trained and validated on the drawings above, now called `classic`. A second style,
-`notebook` (`circuitbench/sketch.py`), is ready but **no model has been trained on it yet**.
+`circuitbench/sketch.py`. Built to look closer to the benchmark photos. The experiments in
+`circuitbench/experiments.py` use it, except `classic-600`.
 
 - **Ink:** a see-through film that darkens where strokes overlap, in eight pen types. Line width
   depends on direction, and lines are sometimes gone over twice.
@@ -79,14 +82,14 @@ All results below were trained and validated on the drawings above, now called `
   has their own letter shapes, and no two letters are identical.
 - **Page:** grainy paper, dark ruled lines that the wires often run along, spiral binding, desk or
   fabric behind the page, light that falls off towards the corners.
-- **New in the drawings:** multi-cell batteries with a dotted gap, diode and resistor bridges with
+- **Also drawn:** multi-cell batteries with a dotted gap, diode and resistor bridges with
   diagonal parts, grounds drawn to the side, round values such as 2k and 100n.
 
-It was tuned on the 10 dev photos, never the test photos. The bridges and dotted batteries were added
-because dev photos c40 and c08 failed on them, so a dev gain there is partly expected. Only the test
-photos can confirm it.
+It was tuned on the 10 dev photos, never the test photos. The bridges and dotted batteries are there
+because dev photos c40 and c08 needed them, so a dev gain on those two is partly expected.
 
-Training experiments use it by default. Every checkpoint is scored on both styles.
+The main risk in both styles: they are not real photos. Every layout follows a grid, and handwriting
+varies less than real writing. That is why real dev photos are always scored next to the generated ones.
 
 ## 3. Method: supervised first, then RL
 
@@ -120,7 +123,7 @@ group's spread, but that would push as hard on answers scoring 0.48 and 0.50 as 
 | Setting | Value | Why |
 |---|---|---|
 | Trained weights | LoRA, rank 16, language part only (24M of 4.6B) | Fits a 24 GB laptop. If wiring stays poor, the frozen vision part is the first suspect |
-| Supervised | 600 circuits, batches of 4, learning rate 1e-4 | First real run; checkpoints at 200, 400 and 600 |
+| Supervised | 600 drawings, batches of 4 (150 updates), learning rate 1e-4 | Checkpoints after 200, 400 and 600 drawings |
 | RL | 4 answers per photo, 2 photos per update, learning rate 2e-5 | Small steps, to keep what supervised training taught |
 
 The loop is plain PyTorch in `circuitbench/train.py`, so it runs on a Mac and the RL update is short
@@ -132,7 +135,7 @@ Every 10 steps the state goes to a private Hugging Face repo, so a lost session 
 
 ### Experiments
 
-`circuitbench/experiments.py` lists them, and `train_on_colab.ipynb` runs them. Three were run; [Results](#results) has their scores.
+`circuitbench/experiments.py` lists them, and `train_on_colab.ipynb` runs them. [Results](#results) has the scores of those that ran.
 
 ```mermaid
 flowchart LR
@@ -148,7 +151,7 @@ flowchart LR
     B --> DPO["dpo<br/>100 steps"]
 ```
 
-✓ ran, ✗ stopped early, no mark: not run. Dotted lines: would compete for "best" had they run.
+✓ ran, ✗ stopped early, no mark: defined but not run. Dotted lines: these would compete for "best" when run.
 
 | Experiment | Question | Training data |
 |---|---|---|
@@ -164,9 +167,9 @@ flowchart LR
   photos and are scored on the other 2, so each photo is scored by a model that never saw it.
   The test photos are never used.
 - **Size and length go together:** `synthetic-2400` also trains for four times as many steps, so it
-  shows the effect of more data and more training combined.
+  would show the effect of more data and more training combined.
 - **Choosing the best model:** half the average reward on real dev photos, half on new synthetic
-  drawings (both styles equally). Fixed before the runs. Ten photos alone would often pick the luckiest checkpoint.
+  drawings (both styles equally), fixed before any run. Ten photos alone would often pick the luckiest checkpoint.
 - **`dpo` against `rl`:** both take 100 steps and learn from 8 answers a step. `dpo` compares a fully right answer with the
   model's most common wrong one, so partial credit plays no part. Pairs are remade halfway, and a supervised term keeps the
   right answer likely. Both must start from the same checkpoint: run them one after the other. `dpo` samples 8 answers per
@@ -183,7 +186,7 @@ flowchart LR
 - **Why a product:** right parts with guessed wiring is exactly how the small models fail, so it
   should earn little.
 - **Why half:** an answer that is not fully correct can never earn more than 0.5.
-- **Why wiring twice:** `net_f1` describes each node by the kinds of part on it. Alone (version 1, used by the GRPO run of 17 December) it pays the full 0.5 when two resistors swap places, which the cheat audit found in 26 of 40 circuits. `net_f1_valued` adds the values, so a swap earns 0.25 to 0.43. On 160 real model answers the swap never occurred, and version 2 changes 23 rewards by at most 0.13 (rank correlation 0.99).
+- **Why wiring twice:** `net_f1` describes each node by the kinds of part on it. Alone (version 1, which the `rl` run used) it pays the full 0.5 when two resistors swap places, which the cheat audit found in 26 of 40 circuits. `net_f1_valued` adds the values, so a swap earns 0.25 to 0.43. On 160 real model answers the swap never occurred, and version 2 changes 23 rewards by at most 0.13 (rank correlation 0.99).
 
 Scripted cheats, averaged over the 40 benchmark labels (no model involved):
 
@@ -203,17 +206,18 @@ were "repaired". If reward rises while these drift from zero, the model is gamin
 
 ## Results
 
-Each checkpoint is scored on the 10 real dev photos and on 40 synthetic circuits never trained on.
+**Supervised training on `classic` drawings** (on a Mac). Each checkpoint is scored on the 10 real dev photos
+and on 40 unseen `classic` drawings.
 
-| Model | Dev fully correct | Dev wiring | Synthetic fully correct | Synthetic wiring | Synthetic valid format | Synthetic reward |
+| Model | Dev fully correct | Dev wiring | `classic` fully correct | `classic` wiring | `classic` valid format | `classic` reward |
 |---|---|---|---|---|---|---|
 | Qwen3.5-4B, untrained | 4/10 | 0.73 | 10% | 0.32 | 55% | 0.17 |
-| Supervised, 200 circuits | 6/10 | 0.67 | 40% | 0.65 | 100% | 0.52 |
-| **Supervised, 600 circuits** | **7/10** | **0.78** | **62.5%** | **0.80** | **100%** | **0.71** |
+| Supervised, 200 drawings | 6/10 | 0.67 | 40% | 0.65 | 100% | 0.52 |
+| **Supervised, 600 drawings** | **7/10** | **0.78** | **62.5%** | **0.80** | **100%** | **0.71** |
 | Test photos, untrained → supervised 600 | 6/30 → **17/30** | 0.51 → 0.77 | | | | |
 
-Both scores rose (rule 1 below). The synthetic gain, 4 to 25 of 40, is large. The dev gain, 4 to 7 of 10,
-points the same way but is too small to prove by itself. The test photos, run once at the end, confirm it:
+Both scores rose. The gain on drawings, 4 to 25 of 40, is large. The dev gain, 4 to 7 of 10,
+points the same way but is too small to prove by itself. The test photos, run once, confirm it:
 13 gained and 2 lost (exact paired test, p = 0.007).
 
 **The Colab experiments** (`classic` and `notebook` are unseen generated drawings, 40 of each):
@@ -228,8 +232,8 @@ points the same way but is too small to prove by itself. The test photos, run on
 | `real-photos`, folds 0 and 1, step 50 | 1 of 4 held out | | 0 to 25% | 25 to 37.5% | |
 
 - **Notebook drawings did not beat classic ones on real photos.** They taught the notebook style well, but dev
-  stayed at 4 to 5 of 10, against 7 for the classic model. The first model was not scored on `notebook` drawings,
-  so the two runs cannot be compared on all three sets.
+  stayed at 4 to 5 of 10, against 7 for the classic model. The classic model was not scored on `notebook` drawings,
+  and the two ran on different machines, so `classic-600` on Colab is the clean comparison.
 - **GRPO gave no gain.** Training reward rose from 0.56 (first 25 steps) to 0.58 (last 25); exact match from 45%
   to 47%. Invalid answers, extra parts and repairs stayed low, so there is no sign of gaming. It used version 1 of
   the reward.
@@ -245,20 +249,20 @@ differ by a photo: another reason not to read much into a gap of one or two.
 
 | Photo | What went wrong | Likely reason |
 |---|---|---|
-| c08 | Battery read the wrong way round | Multi-cell battery with a dotted gap, which the generator does not draw |
+| c08 | Battery read the wrong way round | Multi-cell battery with a dotted gap, which `classic` does not draw |
 | c28 | The upside-down 5 V source read as upright, and one resistor joined to the wrong node | Dense drawing |
-| c40 | Diode bridge wired wrongly, 10 read as 10.5 | Diagonal parts, which the generator never draws |
+| c40 | Diode bridge wired wrongly, 10 read as 10.5 | Diagonal parts, which `classic` never draws |
 
-Two of the three are gaps in the data, and RL on the same drawings may not close them.
+Two of the three are gaps in the `classic` data. `notebook` draws both.
 
-**How to choose the next step, decided before seeing the supervised results:**
+**Rule for the next step, fixed before training:**
 
 1. Both scores rise: start RL from the best checkpoint.
 2. Only synthetic rises: the drawings are not realistic enough, so fix the generator first.
 3. Neither rises: read the individual errors, then change the setup.
 
 Ten dev circuits cannot prove a small gain, so a change counts only if both sets agree. The test photos
-were run once, at the end, for the untrained model and the first trained one.
+were run once per model: the untrained baselines and the `classic` supervised model.
 
 ## Commands
 

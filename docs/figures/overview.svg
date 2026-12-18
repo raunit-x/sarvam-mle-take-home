@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#59636e"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0969da"/>
+    </marker>
+    <style>
+      .box { fill: #f6f8fa; stroke: #d1d9e0; stroke-width: 1.2; }
+      .key { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+      .t { font-size: 15px; font-weight: 600; fill: #1f2328; }
+      .s { font-size: 12.5px; fill: #59636e; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2328; }
+      .e { fill: none; stroke: #59636e; stroke-width: 1.4; }
+      .rl { fill: none; stroke: #0969da; stroke-width: 1.6; }
+      .lab { font-size: 11.5px; fill: #59636e; }
+      .labb { font-size: 11.5px; fill: #0969da; font-weight: 600; }
+      .n { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="329" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+
+  <!-- 1 Benchmark -->
+  <rect class="box" x="24" y="24" width="196" height="104" rx="9"/>
+  <circle cx="44" cy="46" r="9" fill="#1f2328"/><text class="n" x="44" y="50" text-anchor="middle">1</text>
+  <text class="t" x="60" y="51">Benchmark</text>
+  <text class="s" x="40" y="76">40 photos, labelled by hand</text>
+  <text class="s" x="40" y="94">13 with a drawn mistake</text>
+  <text class="s" x="40" y="114" font-style="italic">evaluation only</text>
+
+  <!-- 4 Generated drawings -->
+  <rect class="box" x="24" y="202" width="196" height="104" rx="9"/>
+  <circle cx="44" cy="224" r="9" fill="#1f2328"/><text class="n" x="44" y="228" text-anchor="middle">4</text>
+  <text class="t" x="60" y="229">Generated drawings</text>
+  <text class="s" x="40" y="254">label exact by construction</text>
+  <text class="s" x="40" y="272">1 in 5 with a drawn mistake</text>
+  <text class="s" x="40" y="292" font-style="italic">training: SFT, then GRPO</text>
+
+  <!-- Model -->
+  <rect class="key" x="290" y="128" width="176" height="74" rx="9"/>
+  <text class="t" x="378" y="160" text-anchor="middle">Qwen3.5-4B</text>
+  <text class="s" x="378" y="181" text-anchor="middle">+ LoRA, rank 16</text>
+
+  <!-- Netlist -->
+  <rect x="508" y="128" width="124" height="74" rx="9" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.2"/>
+  <text class="m" x="522" y="153">V1 1 0 15</text>
+  <text class="m" x="522" y="170">R1 1 0 1k</text>
+  <text class="m" x="522" y="187">C1 0 0 12u</text>
+
+  <!-- 2 Scorer -->
+  <rect class="key" x="674" y="128" width="182" height="74" rx="9"/>
+  <circle cx="694" cy="150" r="9" fill="#1f2328"/><text class="n" x="694" y="154" text-anchor="middle">2</text>
+  <text class="t" x="710" y="155">Scorer</text>
+  <text class="s" x="690" y="180">netlist → graph, compare</text>
+  <text class="s" x="690" y="195">with the label's graph</text>
+
+  <!-- Eval output -->
+  <rect class="box" x="674" y="24" width="182" height="62" rx="9"/>
+  <text class="t" x="690" y="49">Evaluation</text>
+  <text class="s" x="690" y="70">fully correct · parts · wiring</text>
+
+  <!-- 3 Reward -->
+  <rect class="box" x="674" y="246" width="182" height="62" rx="9"/>
+  <circle cx="694" cy="268" r="9" fill="#0969da"/><text class="n" x="694" y="272" text-anchor="middle">3</text>
+  <text class="t" x="710" y="273">Reward</text>
+  <text class="s" x="690" y="294">½ parts × wiring + ½ exact</text>
+
+  <!-- edges -->
+  <path class="e" d="M220,76 C258,76 252,150 288,152" marker-end="url(#a)"/>
+  <path class="e" d="M220,254 C258,254 252,180 288,178" marker-end="url(#a)"/>
+  <path class="e" d="M466,165 L506,165" marker-end="url(#a)"/>
+  <path class="e" d="M632,165 L672,165" marker-end="url(#a)"/>
+  <path class="e" d="M765,128 L765,88" marker-end="url(#a)"/>
+  <text class="lab" x="773" y="112">photos</text>
+  <path class="e" d="M765,202 L765,244" marker-end="url(#a)"/>
+  <text class="lab" x="773" y="228">drawings</text>
+
+  <!-- RL loop -->
+  <path class="rl" d="M674,286 L392,286 Q378,286 378,272 L378,206" marker-end="url(#b)"/>
+  <text class="labb" x="398" y="278">GRPO update</text>
+</svg>

@@ -1,10 +1,10 @@
 # Training plan
 
-**Goal:** a small open model that copies a hand-drawn circuit exactly, mistakes included. The gap is wiring: untrained Qwen scores 0.90 on parts but 0.51 on wiring on the test photos, and gets 6 of 30 fully right.
+**Goal:** a small open model that copies a hand-drawn circuit exactly, mistakes included. The gap is wiring: untrained Qwen scores 0.90 on parts but 0.51 on wiring on the test photos, and gets 6 of 30 fully right (11 when it reasons first).
 
 ## Model
 
-**Qwen3.5-4B, answering directly.** It was the best of four open models of this size, and it fits on one GPU. Reasoning first scored higher untrained (6 against 4 of 10 dev photos), but takes about 6,800 tokens per answer against 57. RL samples many answers, so that cost decides it. The reasoning score is the bar to beat.
+**Qwen3.5-4B, answering directly.** It was the best of four open models of this size, and it fits on one GPU. Reasoning first scores higher untrained (6 against 4 of 10 dev photos, 11 against 6 of 30 test photos), but takes about 6,800 tokens per answer against 57. RL samples many answers, so that cost decides it. The reasoning score is the bar to beat, and the fine-tuned model clears it: 17 of 30 on test.
 
 We train a LoRA adapter (rank 16) on the language part and keep the vision part frozen. If wiring stops improving, unfreezing vision is the first thing to try.
 

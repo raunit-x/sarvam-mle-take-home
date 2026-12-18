@@ -1,4 +1,4 @@
-# Baseline report
+# Gemini baseline (appendix)
 
 **Gemini 4 Neon reads all 40 benchmark photos correctly: 10/10 on dev and 30/30 on test.**
 The smaller, half-price Gemini 4 Hydrogen gets 39 of 40. They are reference points, not models we train. They show that the task can be solved from the photos
@@ -23,7 +23,7 @@ a mistake that no rule can check (c40, a misdrawn diode bridge). Gemini copied t
 
 ## Compared with the small open models
 
-All untrained, on the 10 dev photos, with the same image size and scoring code. The small models have not seen the test photos yet.
+All untrained, on the 10 dev photos, with the same image size and scoring code. Each was then run once on the 30 test photos: Qwen `thinking` 11/30, Qwen `direct` 6/30, Gemma 2/30, Granite 3/30, Molmo 3/30. The fine-tuned model (17/30) is in [training.md](training.md).
 
 | Model | Setup | Fully correct | Format valid | Parts | Wiring | Typical tokens |
 |---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@ All untrained, on the 10 dev photos, with the same image size and scoring code. 
 - **Thinking helps on harder circuits and breaks an easy one.** It gains c24, c28 and c32 over `direct`. It loses c08, a
   battery and a resistor: after 10,737 tokens it wrote `V source node1 node0 9`, which is not a valid line.
 - **The limit did not decide the Qwen rows.** `steps` and `thinking` could write 32,000 tokens, like Gemini, and none was cut off.
-- **Still to run with that limit:** `steps` and `thinking` for Gemma, `steps` for Granite and Molmo.
+- **Not run with that limit:** `steps` and `thinking` for Gemma, `steps` for Granite and Molmo. Their `direct` rows above are complete.
 
 [training.md](training.md) explains which model we train and why. The Qwen reasoning run, with its output, is in
 [baselines_colab_run.ipynb](../results/baselines_colab_run.ipynb).
@@ -63,7 +63,7 @@ Run on 15 and 16 December 2026 with the same prompt, images, settings and scorin
 deliberately reversed diode (D2), but wrote two of the others (D1 and D4) the wrong way round. It is also the circuit
 both models spent the most tokens on. One circuit is too little to say that Neon is the better reader.
 
-**We ran c40 once more, and it failed differently.** This time only D2 was wrong: it was written the way round that makes
+**A second run of c40 failed differently.** This time only D2 was wrong: it was written the way round that makes
 a working rectifier, so the drawn mistake was repaired. The scores above keep the first answer. The second is in
 `results/repeats/`. Two tries show that the answer varies, not how often it would be right.
 
@@ -81,9 +81,8 @@ Hydrogen's cost uses $1.50 per million input tokens and $7.50 per million output
 | Output limit | 32,000 tokens, including hidden reasoning. No answer reached it |
 | Scoring | `circuitbench/evaluate.py`, the same code for every model |
 
-**Order of the run.** Dev first, then test once. The plan was to compare the `direct` and `steps` prompts
-on dev, but `direct` scored 10/10 and nothing can beat that, so `steps` was skipped to save money.
-Nothing was changed between dev and test, and no label or photo has changed since.
+**Order of the run.** Dev first, then test once. Only the `direct` prompt was run: it scored 10/10 on dev,
+so no other prompt could do better. Nothing changed between dev and test, and no label or photo has changed since.
 
 **Checking a perfect score.** We compared the raw answers with the labels by eye for 16 circuits: all 13 with
 a drawn mistake, plus c21, c26 and c29. All were real matches.
@@ -110,7 +109,7 @@ total cost. The next largest, c11, used 5,793.
 - **It barely shows where Gemini fails.** One miss in 80 answers, on a diode bridge. More would need harder drawings. The failure analysis has to
   come from the small models.
 - **Compare Gemini with Qwen's `thinking` row, not `direct`.** Gemini reasons before it answers, even with the `direct`
-  prompt. With the same 32,000-token limit, the gap on dev is 10/10 to 6/10.
+  prompt. With the same 32,000-token limit, the gap is 10/10 to 6/10 on dev and 30/30 to 11/30 on test.
 - **It is one run per model.** The API does not promise the same answer twice, and Google can change the model behind
   the name. The saved answers are the record.
 - **Bad photos were not tested.** The robustness conditions were not run on either model.

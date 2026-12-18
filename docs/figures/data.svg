@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#59636e"/>
+    </marker>
+    <style>
+      .box { fill: #f6f8fa; stroke: #d1d9e0; stroke-width: 1.2; }
+      .key { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+      .t { font-size: 14.5px; font-weight: 600; fill: #1f2328; }
+      .s { font-size: 12px; fill: #59636e; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2328; }
+      .e { fill: none; stroke: #59636e; stroke-width: 1.4; }
+      .lab { font-size: 11.5px; fill: #59636e; font-style: italic; }
+      .n { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="249" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+
+  <!-- 1 layout -->
+  <rect class="box" x="24" y="28" width="164" height="98" rx="9"/>
+  <circle cx="42" cy="48" r="8.5" fill="#1f2328"/><text class="n" x="42" y="52" text-anchor="middle">1</text>
+  <text class="t" x="57" y="53">Random circuit</text>
+  <text class="s" x="38" y="76">parts and wires on a grid</text>
+  <text class="s" x="38" y="93">2 to 11 parts, E12 values</text>
+  <text class="s" x="38" y="110">at least one source</text>
+
+  <!-- 2 mistake -->
+  <rect class="box" x="206" y="28" width="164" height="98" rx="9"/>
+  <circle cx="224" cy="48" r="8.5" fill="#1f2328"/><text class="n" x="224" y="52" text-anchor="middle">2</text>
+  <text class="t" x="239" y="53">Mistake, 1 in 5</text>
+  <text class="s" x="220" y="76">one of six kinds, such as</text>
+  <text class="s" x="220" y="93">a short or a broken wire;</text>
+  <text class="s" x="220" y="110">rule checker confirms it</text>
+
+  <!-- 3 draw -->
+  <rect class="box" x="388" y="28" width="164" height="98" rx="9"/>
+  <circle cx="406" cy="48" r="8.5" fill="#1f2328"/><text class="n" x="406" y="52" text-anchor="middle">3</text>
+  <text class="t" x="421" y="53">Draw</text>
+  <text class="s" x="402" y="76"><tspan class="m">classic</tspan>: 10 script fonts</text>
+  <text class="s" x="402" y="93"><tspan class="m">notebook</tspan>: pen strokes</text>
+  <text class="s" x="402" y="110">matched to dev photos</text>
+
+  <!-- 4 photograph -->
+  <rect class="box" x="570" y="28" width="164" height="98" rx="9"/>
+  <circle cx="588" cy="48" r="8.5" fill="#1f2328"/><text class="n" x="588" y="52" text-anchor="middle">4</text>
+  <text class="t" x="603" y="53">Photograph</text>
+  <text class="s" x="584" y="76">paper, ruled lines, ink</text>
+  <text class="s" x="584" y="93">uneven light, camera tilt</text>
+  <text class="s" x="584" y="110">blur, JPEG quality</text>
+
+  <!-- outputs -->
+  <rect class="key" x="754" y="49" width="102" height="56" rx="9"/>
+  <text class="t" x="805" y="82" text-anchor="middle">Image</text>
+  <rect class="key" x="754" y="150" width="102" height="56" rx="9"/>
+  <text class="t" x="805" y="183" text-anchor="middle">Netlist</text>
+
+  <path class="e" d="M188,77 L204,77" marker-end="url(#a)"/>
+  <path class="e" d="M370,77 L386,77" marker-end="url(#a)"/>
+  <path class="e" d="M552,77 L568,77" marker-end="url(#a)"/>
+  <path class="e" d="M734,77 L752,77" marker-end="url(#a)"/>
+  <path class="e" d="M288,126 L288,166 Q288,178 300,178 L752,178" marker-end="url(#a)"/>
+  <text class="lab" x="306" y="170">written from the same layout, so the label always matches the drawing</text>
+
+  <text class="s" x="24" y="232">One seed, one sample. Training seeds start at 0, validation seeds at 10⁹. A circuit equal to a benchmark circuit is redrawn from another seed.</text>
+</svg>

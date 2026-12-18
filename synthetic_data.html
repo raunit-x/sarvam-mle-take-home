@@ -8542,7 +8542,7 @@ V2 4 0 1.5</pre></div></div></div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>The older style.</strong> Same method, but with fonts, flat ink and a plain page. The first trained models used this one (<code>look="classic"</code>).</p>
+<p><strong>The older style.</strong> Same method, but with fonts, flat ink and a plain page. The model that scores 17/30 on the test photos was trained on this style (<code>look="classic"</code>).</p>
 </div>
 </div>
 </div>
@@ -8769,9 +8769,9 @@ R1 4 5 680k</pre></div><div class="card"><b>3. Pen strokes</b><img alt="No descr
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jupyter-widgets jp-OutputArea-output" id="0b9de5de-f72d-4cd8-bd88-d271e44a5311" tabindex="0">
+<div class="jupyter-widgets jp-OutputArea-output" id="441f4a6e-97a2-4244-b1fc-5adcff0a3b87" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('0b9de5de-f72d-4cd8-bd88-d271e44a5311');
+var element = document.getElementById('441f4a6e-97a2-4244-b1fc-5adcff0a3b87');
 </script>
 <script type="application/vnd.jupyter.widget-view+json">
 {"model_id": "550cb667803648d6a52e029fac766957", "version_major": 2, "version_minor": 0}
@@ -8780,9 +8780,9 @@ var element = document.getElementById('0b9de5de-f72d-4cd8-bd88-d271e44a5311');
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jupyter-widgets jp-OutputArea-output" id="11859e74-036a-4281-bc60-37ef56419c96" tabindex="0">
+<div class="jupyter-widgets jp-OutputArea-output" id="e935f3e9-785c-4849-9890-c2a29fa3e727" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('11859e74-036a-4281-bc60-37ef56419c96');
+var element = document.getElementById('e935f3e9-785c-4849-9890-c2a29fa3e727');
 </script>
 <script type="application/vnd.jupyter.widget-view+json">
 {"model_id": "bf5a5d9045f447fd9bfbaed9f751baf8", "version_major": 2, "version_minor": 0}
@@ -8923,11 +8923,11 @@ if (outputEl) {{
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>During training, any circuit that matches a benchmark one would also be thrown away (<code>env.py</code>).</p>
+<p>During training, any circuit that matches a benchmark one is thrown away and redrawn (<code>env.py</code>).</p>
 <h3 id="Limits">Limits<a class="anchor-link" href="#Limits">¶</a></h3><ul>
 <li><strong>Layouts are tidy.</strong> Apart from the bridges, every part sits on a square grid. Real drawings are freer.</li>
 <li><strong>Letters come from a small set of shapes.</strong> They vary, but less than real handwriting does.</li>
-<li><strong>Realism is not proof.</strong> These look closer to the real photos, but as of 16 December 2026 no model has been trained on this style. Only the scores on real photos can show whether it helps.</li>
+<li><strong>Realism is not proof.</strong> These look closer to the real photos, but a model trained on 600 of them scored 5/10 on dev, against 7/10 for one trained on <code>classic</code>. The gap on real photos is reading wiring, not looks.</li>
 <li><strong>A few labels still end up tight:</strong> about 0.2% touch a line or sit very close to another label.</li>
 </ul>
 </div>

@@ -1,0 +1,9 @@
+{
+ "id": "c40",
+ "key": "0c97d6c82390c414",
+ "input_tokens": 1252,
+ "output": "1. Component list:\n\nR1: 10Ω, between node 1 and node 2\nR2: 100Ω, between node 3 and node 4\nR3: 100μΩ, between node 4 and node 5\nR4: 1kΩ, between node 5 and node 6\nV1: 10V, between node 0 and node 1\nD1: Diode, between node 2 and node 3\nD2: Diode, between node 2 and node 4\nD3: Diode, between node 1 and node 2\nD4: Diode, between node 1 and node 3\n\n2. SPICE netlist:\n\nR1 1 2 10\nR2 3 4 100\nR3 4 5 100u\nR4 5 6 1k\nV1 0 1 10\nD1 2 3\nD2 2 4\nD3 1 2\nD4 1 3",
+ "tokens": 233,
+ "truncated": false,
+ "seconds": 20.0
+}

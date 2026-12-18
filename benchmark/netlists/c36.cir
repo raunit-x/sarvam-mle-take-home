@@ -1,0 +1,13 @@
+* id: c36
+* tier: medium
+* split: dev
+* tags: no_ground, round_source, decimal_value
+* mistake: no_ground
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: no ground symbol is drawn. The bottom rail is named bot, not 0.
+V1 n1 bot 6
+R1 n1 n2 1k
+R2 n2 bot 2.2k
+R3 n2 n3 3.3k
+C1 n3 bot 1u
+R4 n3 bot 4.7k

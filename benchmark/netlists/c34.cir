@@ -1,0 +1,11 @@
+* id: c34
+* tier: easy
+* split: test
+* tags: series_current_sources, current_source, arrow_direction
+* mistake: series_current_sources
+* photo: top-down, lined paper, blue pen, indoor light, dark fabric at the bottom, 1mA label touches the left edge
+* notes: both arrows point clockwise round the single loop, but 1mA and 2mA cannot both flow
+I1 0 n1 1m
+R1 n1 n2 1k
+I2 n2 n3 2m
+R2 n3 0 2k

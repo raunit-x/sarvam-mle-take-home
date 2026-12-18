@@ -1,0 +1,9 @@
+{
+ "id": "c08",
+ "key": "db272298232f3998",
+ "input_tokens": 1256,
+ "output": "```\nV1 1 0 9\nR1 1 2 1M\nL1 2 0 1M\nI1 1 0 -1\n```",
+ "tokens": 42,
+ "truncated": false,
+ "seconds": 6.3
+}

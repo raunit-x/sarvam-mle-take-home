@@ -1,0 +1,8 @@
+{
+ "id": "c28",
+ "key": "d5a5c0ee43091ac4",
+ "output": "```\nV1 1 0 10\nR1 1 2 1k\nR2 2 0 2.2k\nR3 2 3 3.3k\nR4 3 4 4.7k\nR5 4 0 6.8k\nR6 4 5 1k\nV2 5 0 5\nI1 3 0 1m\nR7 2 4 2k\n```\n",
+ "tokens": 113,
+ "truncated": false,
+ "seconds": 13.2
+}

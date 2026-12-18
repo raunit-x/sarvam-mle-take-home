@@ -1,0 +1,10 @@
+* id: c20
+* tier: easy
+* split: dev
+* tags: shorted_part, several_grounds, battery_symbol, value_micro_symbol, capacitor, units_written
+* mistake: shorted_part
+* photo: top-down, lined paper, blue pen, indoor light, dark fabric at the bottom
+* notes: three ground symbols, all node 0. A plain wire takes the resistor/capacitor node straight to ground, so both ends of the 12uF are node 0. Accidental, labelled as drawn.
+V1 n1 0 15
+R1 n1 0 1k
+C1 0 0 12u

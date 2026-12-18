@@ -1,0 +1,11 @@
+{
+ "id": "c20",
+ "key": "c90ab74ade72a79d",
+ "input_tokens": 1076,
+ "output": "**Step 1: Component List**\n\n- Voltage source V1: + terminal connected to node A, - terminal connected to ground (node 0), value = 15\n- Resistor R1: connected between node A and node B, value = 1k\n- Capacitor C1: connected between node B and ground (node 0), value = 12u\n\n**Step 2: SPICE Netlist**\n\n```\nV1 A 0 15\nR1 A B 1k\nC1 B 0 12u\n```\n",
+ "tokens": 126,
+ "truncated": false,
+ "seconds": 165.9,
+ "dtype": "float16",
+ "batch": 5
+}

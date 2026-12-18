@@ -1,0 +1,9 @@
+{
+ "id": "c24",
+ "key": "91afbbce10fae410",
+ "input_tokens": 1285,
+ "output": "1. Components and connections:\n- Vref: Node 1 to Node 2\n- R1: Node 2 to Node 3, 2k\n- R2: Node 3 to Node 4, 2k\n- R3: Node 4 to Node 5, 2k\n- R4: Node 5 to Node 6, 2k\n- R5: Node 6 to Node 7, 2k\n- R6: Node 7 to Node 8, 2k\n- R7: Node 8 to Node 9, 2k\n- R8: Node 9 to Node 10, 2k\n- R9: Node 10 to Node 11, 2k\n- R10: Node 11 to Node 12, 2k\n- R11: Node 12 to Node 13, 2k\n- R12: Node 13 to Node 14, 2k\n- R13: Node 14 to Node 15, 2k\n- R14: Node 15 to Node 16, 2k\n- R15: Node 16 to Node 17, 2k\n- R16: Node 17 to Node 18, 2k\n- R17: Node 18 to Node 19, 2k\n- R18: Node 19 to Node 20, 2k\n- R19: Node 20 to Node 21, 2k\n- R20: Node 21 to Node 22, 2k\n- R21: Node 22 to Node 23, 2k\n- R22: Node 23 to Node 24, 2k\n- R23: Node 24 to Node 25, 2k\n- R24: Node 25 to Node 26, 2k\n- R25: Node 26 to Node 27, 2k\n- R26: Node 27 to Node 28, 2k\n- R27: Node 28 to Node 29, 2k\n- R28: Node 29 to Node 30, 2k\n- R29: Node 30 to Node 31, 2k\n- R30: Node 31 to Node 32, 2k\n- R31: Node 32 to Node 33, 2k\n- R32: Node 33 to Node 34, 2k\n- R33: Node 34 to Node 35, 2k\n- R34: Node 35 to Node 36, 2k\n- R35: Node 36 to Node 37, 2k\n- R36: Node 37 to Node 38, 2k\n- R37: Node 38 to Node 39, 2k\n- R38: Node 39 to Node 40, 2k\n- R39: Node 40 to Node 41, 2k\n- R40: Node 41 to Node 42, 2k\n- R41: Node 42 to Node 43, 2k\n- R42: Node 43 to Node 44, 2k\n- R43: Node 44 to Node 45, 2k\n- R44: Node 45 to Node 46, 2k\n- R45: Node 46 to Node 47, 2k\n- R46: Node 47 to Node 48, 2k\n- R47: Node 48 to Node 49, 2k\n- R48: Node 49 to Node 50, 2k\n- R49: Node 50 to Node 51, 2k\n- R50: Node 51 to Node 52, 2k\n- R51: Node 52 to Node 53, 2k\n- R52: Node 53 to Node 54, 2k\n- R53: Node 54 to Node 55, 2k\n- R54: Node 55 to Node 56, 2k\n- R55",
+ "tokens": 1024,
+ "truncated": true,
+ "seconds": 94.0
+}

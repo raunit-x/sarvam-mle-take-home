@@ -1,0 +1,9 @@
+* id: c08
+* tier: easy
+* split: dev
+* tags: battery_symbol, multi_cell, value_1M_mega, units_written
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: multi-cell battery drawn with a dotted gap, - on the left, + on the right. 1MΩ means mega, written 1Meg.
+V1 n1 0 9
+R1 n1 0 1Meg

@@ -1,0 +1,9 @@
+{
+ "id": "c32",
+ "key": "64928eea99472188",
+ "input_tokens": 1335,
+ "output": "```spice\nV1 1 0 5V\nR1 1 2 1k\nL1 1 3 10mH\nR2 3 4 2.2k\nVout 4 0 100n\n```",
+ "tokens": 61,
+ "truncated": false,
+ "seconds": 5.9
+}

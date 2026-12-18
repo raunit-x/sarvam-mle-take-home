@@ -1,0 +1,12 @@
+* id: c37
+* tier: medium
+* split: test
+* tags: dangling_component, round_source
+* mistake: dangling_component
+* photo: top-down, lined paper, blue pen, indoor light, dark fabric at the bottom
+* notes: the 1k at the top right has a free right end. Hairline pen gap just below the source circle, read as connected.
+V1 n1 0 9
+R1 n1 n2 10k
+R2 n2 0 10k
+C1 n2 0 1u
+R3 n2 n3 1k

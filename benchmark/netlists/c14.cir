@@ -1,0 +1,13 @@
+* id: c14
+* tier: medium
+* split: test
+* tags: divider, red_pen, slanted_photo, low_resolution, value_nano, value_pico, decimal_value
+* mistake: none
+* photo: page slanted in the frame, lined paper, red pen, indoor light; sent through WhatsApp, so 1280x960 and more compressed than the others
+* notes: 4.7k, 47n, 100p and 22k are all in parallel between the divider node and ground.
+V1 n1 0 9
+R1 n1 n2 10k
+R2 n2 0 4.7k
+C1 n2 0 47n
+C2 n2 0 100p
+R3 n2 0 22k

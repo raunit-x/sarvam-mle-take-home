@@ -1,0 +1,9 @@
+{
+ "id": "c20",
+ "key": "2260466b51414251",
+ "input_tokens": 1260,
+ "output": "1. Components and their connections:\n   - Resistor R1: between node 1 and node 2, value 1k\n   - Capacitor C1: between node 2 and node 3, value 12uF\n   - Voltage source V1: between node 1 and node 0, value 15V\n\n2. SPICE netlist:\n```",
+ "tokens": 80,
+ "truncated": false,
+ "seconds": 8.0
+}

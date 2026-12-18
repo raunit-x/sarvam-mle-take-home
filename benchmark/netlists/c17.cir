@@ -1,0 +1,13 @@
+* id: c17
+* tier: medium
+* split: test
+* tags: current_source, arrow_direction, diagonal_component, units_written, small_zero
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/)
+* notes: arrow up: current leaves the source at the top. Top-right value written 1200Ω with two small zeros; it is 1200 (confirmed by the drawer). 440Ω is drawn diagonally and is in parallel with 1.1kΩ.
+I1 0 n1 2m
+R1 n1 n2 2k
+C1 n2 0 100n
+R2 n2 n3 1.2k
+R3 n3 0 440
+R4 n3 0 1.1k

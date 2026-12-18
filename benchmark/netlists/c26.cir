@@ -1,0 +1,18 @@
+* id: c26
+* tier: hard
+* split: test
+* tags: crossing_no_dot, crossing_with_dot, diode, diode_forward, decimal_value
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/)
+* notes: the middle wire crosses the 1k/2.2k and 3.3k/10u branches without a dot (not connected) and joins the 4.7k/10k and 6.8k/1u branches with a dot.
+V1 n1 0 9
+D1 mid 0
+R1 n1 a 1k
+R2 a 0 2.2k
+R3 n1 mid 4.7k
+R4 mid 0 10k
+R5 n1 b 3.3k
+C1 b 0 10u
+R6 n1 mid 6.8k
+C2 mid 0 1u
+R7 mid 0 22k

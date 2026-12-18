@@ -1,0 +1,21 @@
+[project]
+name = "circuitbench"
+version = "0.1.0"
+description = "Hand-drawn circuit photos -> SPICE netlists: benchmark, scoring, reward"
+requires-python = ">=3.10"
+dependencies = ["networkx>=3.2", "numpy", "scipy", "pillow", "google-genai>=3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+notebook = ["torch", "torchvision", "transformers>=5.27", "accelerate", "jupyter", "plotly>=6", "pandas"]
+train = ["torch", "torchvision", "transformers>=5.27", "accelerate", "peft", "wandb"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["circuitbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

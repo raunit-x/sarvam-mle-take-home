@@ -1,0 +1,10 @@
+{
+ "id": "c15",
+ "key": "730a4e207c601bf2",
+ "input_tokens": 1045,
+ "output": "```\nV1 1 0 25\nD1 1 2 0\nR1 2 0 1k\nC1 2 0 10u\n```\n",
+ "tokens": 46,
+ "truncated": false,
+ "seconds": 3.9,
+ "dtype": "float16"
+}

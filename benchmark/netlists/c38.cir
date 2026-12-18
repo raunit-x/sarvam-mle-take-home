@@ -1,0 +1,11 @@
+* id: c38
+* tier: easy
+* split: test
+* tags: broken_wire, round_source, node_labels
+* mistake: broken_wire
+* photo: top-down, lined paper, blue pen, indoor light, show-through from the other side
+* notes: clear gap in the top wire between the source and 1k; the printed ruled line runs through the gap and can be mistaken for wire
+V1 n1 0 12
+R1 n2 out 1k
+R2 out 0 2.2k
+C1 out 0 10u

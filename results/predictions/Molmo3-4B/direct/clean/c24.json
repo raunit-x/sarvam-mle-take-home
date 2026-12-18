@@ -1,0 +1,9 @@
+{
+ "id": "c24",
+ "key": "ebe54fb8c5771b20",
+ "input_tokens": 1256,
+ "output": "```\nV1 0 1 8\nR1 1 2k\nR2 1 2k\nR3 1 1k\nR4 1 1k\nR5 1 1k\nR6 1 1k\nR7 1 1k\nR8 1 1k\nR9 1 1k\nR10 1 1k\nR11 1 1k\nR12 1 1k\nR13 1 1k\nR14 1 1k\nR15 1 1k\nR16 1 1k\nR17 1 1k\nR18 1 1k\nR19 1 1k\nR20 1 1k\nR21 1 1k\nR22 1 1k\nR23 1 1k\nR24 1 1k\nR25 1 1k\nR26 1 1k\nR27 1 1k\nR28 1 1k\nR29 1 1k\nR30 1 1k\nR31 1 1k\nR32 1 1k\nR33 1 1k\nR34 1 1k\nR35 1 1k\nR36 1 1k\nR37 1 1k\nR38 1 1k\nR39 1 1k\nR40 1 1k\nR41 1 1k\nR42 1 1k\nR43 1 1k\nR44 1 1k\nR45 1 1k\nR46 1 1k\nR47 1 1k\nR48 1 1k\nR49 1 1k\nR50 1 1k\nR51 1 1k\nR52 1 1k\nR53 1 1k\nR54 1 1k\nR55 1 1k\nR56 1 1k\nR57 1 ",
+ "tokens": 512,
+ "truncated": true,
+ "seconds": 47.5
+}

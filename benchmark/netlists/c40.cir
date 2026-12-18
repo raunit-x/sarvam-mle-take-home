@@ -1,0 +1,17 @@
+* id: c40
+* tier: hard
+* split: dev
+* tags: wrong_function, diode_bridge, diode, diagonal_component, floating_source, several_grounds, part_names, node_labels
+* mistake: wrong_function
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/); dark fabric at the corner
+* notes: intended: full-wave bridge rectifier as in c29, with D2 pointing from the bottom node to the output node. As drawn, D2 is reversed (anode at the output node, cathode at the bottom node).
+V1 n1 n4 10
+R1 n1 n2 10
+D1 n2 n3
+D2 n3 n4
+D3 0 n2
+D4 0 n4
+C1 n3 0 100u
+R2 n3 out 100
+C2 out 0 10u
+R3 out 0 1k

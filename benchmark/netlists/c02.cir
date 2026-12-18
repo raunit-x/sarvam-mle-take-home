@@ -1,0 +1,10 @@
+* id: c02
+* tier: easy
+* split: test
+* tags: shorted_part, rotated_photo, battery_symbol, node_labels, decimal_value, units_written
+* mistake: shorted_part
+* photo: rotated 90 degrees (kept), top-down, lined paper, blue pen, indoor light
+* notes: planned as a divider, but a plain wire with dots at both ends joins out to the ground rail, so out is node 0 and both ends of the 4.7k are node 0. Accidental, labelled as drawn.
+V1 n1 0 12
+R1 n1 0 10k
+R2 0 0 4.7k

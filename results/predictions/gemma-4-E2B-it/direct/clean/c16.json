@@ -1,0 +1,9 @@
+{
+ "id": "c16",
+ "key": "6c7d0e5a9e1dad54",
+ "input_tokens": 1335,
+ "output": "```spice\nR 30K 1 0\nL 4.7m 2 0\nC 220nF 3 0\nV 1 0 2V\n```",
+ "tokens": 47,
+ "truncated": false,
+ "seconds": 5.2
+}

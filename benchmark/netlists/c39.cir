@@ -1,0 +1,13 @@
+* id: c39
+* tier: medium
+* split: test
+* tags: missing_value, part_names, round_source
+* mistake: missing_value
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/); show-through from the other side
+* notes: R2 has a name but no value; the 2 is its subscript, not a value
+V1 n1 0 9
+R1 n1 n2 1k
+R2 n2 0 ?
+R3 n2 n3 2.2k
+R4 n3 0 4.7k
+C1 n3 0 10u

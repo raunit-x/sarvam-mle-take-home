@@ -1,0 +1,11 @@
+{
+ "id": "c34",
+ "key": "f5e6ecb8e9aef2cb",
+ "output": "```\nI1 0 1 1m\nR1 1 2 1k\nI2 2 3 2m\nR2 3 0 2k\n```",
+ "tokens": 1027,
+ "input_tokens": 1359,
+ "reasoning_tokens": 983,
+ "truncated": false,
+ "seconds": 10.3,
+ "served_model": "gemini-4-neon"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "c01",
+ "key": "750cac2ef3ff5994",
+ "output": "```\nV1 1 0 5\nR1 1 0 1k\n```",
+ "tokens": 331,
+ "input_tokens": 1359,
+ "reasoning_tokens": 308,
+ "truncated": false,
+ "seconds": 4.7,
+ "served_model": "gemini-4-hydrogen"
+}

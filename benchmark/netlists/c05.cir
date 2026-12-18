@@ -1,0 +1,10 @@
+* id: c05
+* tier: easy
+* split: test
+* tags: inductor, value_milli, series_rl, polarity_unmarked
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; shot sideways, rotated upright in software (original in unused_photos/)
+* notes: no +/- written on the source; polarity from the symbol (long plate = +, on the resistor side). Stray pen dot on the left wire is not a junction.
+V1 n1 0 3
+R1 n1 n2 100
+L1 n2 0 10m

@@ -1,0 +1,11 @@
+* id: c15
+* tier: medium
+* split: test
+* tags: diode, diode_forward, rectifier, parallel_rc, value_micro_no_unit
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: diode points right: anode at the source +, cathode at the R||C node. Capacitor written 10u (no F). 4 parts, tier from the slot plan.
+V1 n1 0 25
+D1 n1 n2
+R1 n2 0 1k
+C1 n2 0 10u

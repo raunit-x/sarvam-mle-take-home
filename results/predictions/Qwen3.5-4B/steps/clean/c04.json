@@ -1,0 +1,11 @@
+{
+ "id": "c04",
+ "key": "f99598dc7460938a",
+ "input_tokens": 1076,
+ "output": "**Step 1: Component List**\n\n- Voltage source: 5V, connected between node 1 (positive terminal) and node 0 (ground, negative terminal).\n- Resistor: 10kΩ, connected between node 1 and node 2.\n- Capacitor: 1μF, connected between node 1 and node 2.\n\nNote: The diagram shows all three components (V, R, C) sharing the same two nodes — node 1 (top rail) and node 0 (bottom rail, ground). The resistor and capacitor are in parallel with the voltage source.\n\n**Step 2: SPICE Netlist**\n\n```\nV1 1 0 5\nR1 1 2 10k\nC1 1 2 1u\n```\n",
+ "tokens": 176,
+ "truncated": false,
+ "seconds": 162.4,
+ "dtype": "float16",
+ "batch": 5
+}

@@ -1,0 +1,11 @@
+{
+ "id": "c16",
+ "key": "b1b32e6f55e1f89e",
+ "input_tokens": 1076,
+ "output": "**Step 1: Component List**\n\n- Voltage source (V1): 2V, connected between node A (positive terminal) and node B (negative terminal, which is ground).\n- Resistor (R1): 30kΩ, connected between node A and node C.\n- Inductor (L1): 4.7mH, connected between node C and node D.\n- Capacitor (C1): 220nF, connected between node D and ground (node B).\n\n**Step 2: SPICE Netlist**\n\n```\nV1 A 0 2\nR1 A C 30k\nL1 C D 4.7m\nC1 D 0 220n\n```\n",
+ "tokens": 165,
+ "truncated": false,
+ "seconds": 164.3,
+ "dtype": "float16",
+ "batch": 5
+}

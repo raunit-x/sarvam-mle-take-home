@@ -1,0 +1,11 @@
+* id: c33
+* tier: easy
+* split: test
+* tags: parallel_sources, round_source, battery_symbol
+* mistake: parallel_sources
+* photo: top-down, lined paper, blue pen, indoor light, show-through from the other side
+* notes: 5V round source and 9V battery share both nodes, with the same polarity
+V1 n1 0 5
+V2 n1 0 9
+R1 n1 n2 1k
+R2 n2 0 1k

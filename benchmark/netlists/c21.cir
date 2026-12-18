@@ -1,0 +1,13 @@
+* id: c21
+* tier: medium
+* split: test
+* tags: crossing_no_dot, rotated_photo, green_pen, value_nano, decimal_value
+* mistake: none
+* photo: rotated 90 degrees (kept on purpose), lined paper, green pen, indoor light
+* notes: the 3.3k/6.8k branch crosses the 1k/2.2k/10n wire without a dot, so they are not connected. A stray blue speck sits beside the crossing, not on it; it is not a junction dot.
+V1 n1 0 12
+R1 n1 n2 1k
+R2 n1 n3 3.3k
+R3 n3 0 6.8k
+R4 n2 0 2.2k
+C1 n2 0 10n

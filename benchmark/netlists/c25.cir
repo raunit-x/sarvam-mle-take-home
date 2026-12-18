@@ -1,0 +1,16 @@
+* id: c25
+* tier: hard
+* split: test
+* tags: net_label, several_grounds, diode, diode_forward, node_labels
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light, shadow edge at the upper left
+* notes: the two halves are joined only by the VCC label and by ground
+V1 vcc 0 12
+R1 vcc n1 470
+D1 n1 0
+R2 vcc n2 10k
+R3 n2 0 10k
+C1 n2 0 1u
+R4 n2 out 4.7k
+C2 out 0 100n
+R5 out 0 100k

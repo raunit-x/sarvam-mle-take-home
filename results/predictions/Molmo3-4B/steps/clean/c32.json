@@ -1,0 +1,9 @@
+{
+ "id": "c32",
+ "key": "307e006c5ab6f719",
+ "input_tokens": 1285,
+ "output": "1. Components and connections:\n- V1: 5V, node 1 to node 0\n- R1: 1k, node 1 to node 2\n- C1: 10mH, node 2 to node 3\n- R2: 2.2k, node 3 to node 4\n- L1: 100n, node 4 to node 0\n- D1: ?, node 1 to node 2\n- D2: ?, node 3 to node 4\n\n2. Final netlist:\n\n```\nV1 1 0 5\nR1 1 2 1k\nC1 2 3 10m\nR2 3 4 2.2k\nL1 4 0 100n\nD1 1 2\nD2 3 4\n```",
+ "tokens": 196,
+ "truncated": false,
+ "seconds": 20.3
+}

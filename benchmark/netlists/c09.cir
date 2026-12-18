@@ -1,0 +1,10 @@
+* id: c09
+* tier: easy
+* split: test
+* tags: iec_resistor, pencil, series, units_written
+* mistake: none
+* photo: top-down, lined paper, pencil, indoor light
+* notes: both resistors drawn as IEC boxes
+V1 n1 0 120
+R1 n1 n2 3k
+R2 n2 0 4k

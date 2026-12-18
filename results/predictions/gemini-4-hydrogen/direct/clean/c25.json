@@ -1,0 +1,11 @@
+{
+ "id": "c25",
+ "key": "10570d6ea38be955",
+ "output": "```spice\nV1 VCC 0 12\nR1 VCC n1 470\nD1 n1 0\nR2 VCC n2 10k\nR3 n2 0 10k\nC1 n2 0 1u\nR4 n2 out 4.7k\nC2 out 0 100n\nR5 out 0 100k\n```",
+ "tokens": 1029,
+ "input_tokens": 1359,
+ "reasoning_tokens": 934,
+ "truncated": false,
+ "seconds": 6.5,
+ "served_model": "gemini-4-hydrogen"
+}

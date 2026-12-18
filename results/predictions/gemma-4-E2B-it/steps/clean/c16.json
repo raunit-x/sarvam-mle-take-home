@@ -1,0 +1,9 @@
+{
+ "id": "c16",
+ "key": "7865071f0e2702a5",
+ "input_tokens": 1366,
+ "output": "**Step 1: List every component**\n\n1.  **Resistor (R):** Value $30\\text{k}$. One end is connected to the positive terminal of the voltage source. The other end is connected to the inductor.\n2.  **Inductor (L):** Value $4.7\\text{mH}$. One end is connected to the resistor. The other end is connected to the capacitor.\n3.  **Capacitor (C):** Value $220\\text{nF}$. One end is connected to the inductor. The other end is connected to the ground symbol.\n4.  **Voltage Source (V):** Value $2\\text{V}$. The positive terminal is connected to the resistor. The negative terminal is connected to the ground symbol.\n\n**Step 2: Write the final netlist**\n\n```spice\nV 1 0 2\nR 1 2 30k\nL 2 3 4.7m\nC 3 0 220n\n```",
+ "tokens": 228,
+ "truncated": false,
+ "seconds": 14.1
+}

@@ -1,0 +1,9 @@
+{
+ "id": "c08",
+ "key": "f2f103001cd50975",
+ "input_tokens": 1045,
+ "output": "```\nV1 0 1 9\nR1 1 2 1Meg\n```",
+ "tokens": 23,
+ "truncated": false,
+ "seconds": 4.6
+}

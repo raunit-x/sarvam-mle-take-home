@@ -1,0 +1,9 @@
+{
+ "id": "c12",
+ "key": "840c24ddaba6ffbc",
+ "input_tokens": 1366,
+ "output": "**Step 1: List every component**\n\n1.  **Voltage Source:** +5V connected between the top wire and the bottom wire (ground).\n2.  **Resistor (Top branch):** $1\\text{k}\\Omega$ connected between the top wire and node 'a'.\n3.  **Capacitor (Middle branch):** $100\\text{nF}$ connected between node 'a' and the bottom wire (ground).\n4.  **Inductor (Bottom branch):** $2.2\\text{kH}$ connected between node 'a' and node 'b'.\n5.  **Resistor (Bottom branch):** $220\\Omega$ connected between node 'b' and the bottom wire (ground).\n\n*Note: The drawing shows a structure where the $1\\text{k}\\Omega$ resistor is in series with the rest of the circuit, and the $2.2\\text{kH}$ inductor is in series with the $220\\Omega$ resistor, all connected in parallel with the $100\\text{nF}$ capacitor, which is connected between node 'a' and ground. The $5\\text{V}$ source is connected across the entire structure.*\n\n**Step 2: Write the final netlist**\n\nAssuming the bottom wire is ground (Node 0).\n\n```spice\nV 1 0 5V\nR 1 2 a 1k\nC 2 a 0 100n\nL a b 2.2k\nR b 0 220\n```",
+ "tokens": 347,
+ "truncated": false,
+ "seconds": 19.9
+}

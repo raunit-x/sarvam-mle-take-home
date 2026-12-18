@@ -1,0 +1,11 @@
+{
+ "id": "c36",
+ "key": "e8db9266f37abbd6",
+ "input_tokens": 1076,
+ "output": "### Step 1: Component List\n\n- **Voltage Source (V1)**: 6V, connected between Node 1 (top) and Node 0 (bottom, ground).\n- **Resistor (R1)**: 1kΩ, connected between Node 1 and Node 2.\n- **Resistor (R2)**: 2.2kΩ, connected between Node 2 and Node 0.\n- **Resistor (R3)**: 3.3kΩ, connected between Node 2 and Node 3.\n- **Capacitor (C1)**: 1μF, connected between Node 3 and Node 0.\n- **Resistor (R4)**: 4.7kΩ, connected between Node 3 and Node 0.\n\n### Step 2: SPICE Netlist\n\n```\nV1 1 0 6\nR1 1 2 1k\nR2 2 0 2.2k\nR3 2 3 3.3k\nC1 3 0 1u\nR4 3 0 4.7k\n```\n",
+ "tokens": 252,
+ "truncated": false,
+ "seconds": 27.6,
+ "dtype": "float16",
+ "batch": 5
+}

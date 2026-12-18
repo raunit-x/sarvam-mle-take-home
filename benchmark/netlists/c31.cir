@@ -1,0 +1,10 @@
+* id: c31
+* tier: easy
+* split: test
+* tags: shorted_source, series_rc, units_written
+* mistake: shorted_source
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: a plain wire runs from the top (+) rail to the bottom (ground) rail, so both source terminals are node 0. The R-C branch hangs between the same two rails.
+V1 0 0 12
+R1 0 n1 120
+C1 n1 0 10u

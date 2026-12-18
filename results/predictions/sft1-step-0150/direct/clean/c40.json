@@ -1,0 +1,9 @@
+{
+ "id": "c40",
+ "key": "0a0fe4e5e2160722",
+ "input_tokens": 1045,
+ "output": "```\nV1 1 0 10\nR1 1 2 10.5\nD2 2 3\nD4 3 0\nD1 2 4\nD3 4 3\nC1 4 0 100u\nR2 4 5 100\nC2 5 0 10u\nR3 5 0 1k\n```",
+ "tokens": 98,
+ "truncated": false,
+ "seconds": 9.8
+}

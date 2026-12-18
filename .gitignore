@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.DS_Store
+results/raw/
+circuitbench.egg-info/
+.ipynb_checkpoints/
+
+# Large and not needed to run anything
+benchmark/unused_photos/
+benchmark/incoming/
+# Rebuild with: python scripts/make_robustness_set.py
+benchmark/robustness/
+
+# Trained adapters (hundreds of MB)
+runs/
+
+# Built by scripts/make_colab_zip.py
+circuit_colab.zip
+
+# Built by scripts/make_test_zip.py
+circuit_test_colab.zip

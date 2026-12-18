@@ -1,0 +1,12 @@
+* id: c18
+* tier: medium
+* split: test
+* tags: diode, diode_reversed_on_page, point_labels, units_written
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: diode bar is on the A side (cathode at A, anode toward 1kΩ), so it is reverse-biased as drawn; copied as drawn. A, B, C label distinct nodes. 200µF written with µ.
+V1 a 0 20
+D1 n1 a
+R1 n1 b 1k
+R2 b c 3.2k
+C1 c 0 200u

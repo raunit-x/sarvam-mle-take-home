@@ -1,0 +1,9 @@
+{
+ "id": "c24",
+ "key": "e128236584009de9",
+ "input_tokens": 1335,
+ "output": "```spice\nVref + 0 DC 1\nB V - 0 0\nR1 1 2 2k\nR2 1 3 2k\nR3 2 4 1k\nR4 3 5 1k\nR5 4 6 2k\nR6 5 7 2k\nR7 6 8 10k\nC1 1 0 100n\n```",
+ "tokens": 105,
+ "truncated": false,
+ "seconds": 8.0
+}

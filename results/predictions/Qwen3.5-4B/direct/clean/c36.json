@@ -1,0 +1,8 @@
+{
+ "id": "c36",
+ "key": "15e9ce334e40fcdb",
+ "output": "```\nV1 1 0 6\nR1 1 2 1k\nR2 2 0 2.2k\nR3 2 3 3.3k\nC1 3 0 1u\nR4 3 4 4.7k\n```\n",
+ "tokens": 71,
+ "truncated": false,
+ "seconds": 9.4
+}

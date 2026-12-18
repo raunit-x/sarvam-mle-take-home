@@ -1,0 +1,11 @@
+{
+ "id": "c11",
+ "key": "d29b00a2cc2b001f",
+ "output": "```spice\nV1 1 0 3\nR1 1 2 12\nR2 2 3 14\nR3 2 3 36\nC1 0 3 5n\n```",
+ "tokens": 5793,
+ "input_tokens": 1359,
+ "reasoning_tokens": 5739,
+ "truncated": false,
+ "seconds": 49.6,
+ "served_model": "gemini-4-neon"
+}

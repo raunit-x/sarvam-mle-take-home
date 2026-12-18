@@ -1,0 +1,9 @@
+{
+ "id": "c16",
+ "key": "a79ed7d4757faf37",
+ "input_tokens": 1223,
+ "output": "R1 1 2 30k\nL1 2 3 4.7mH\nC1 3 0 22nF\nV1 1 0 2V",
+ "tokens": 44,
+ "truncated": false,
+ "seconds": 30.2
+}

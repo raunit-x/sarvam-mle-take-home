@@ -1,0 +1,12 @@
+* id: c13
+* tier: medium
+* split: test
+* tags: two_voltage_sources, two_loops, units_written, small_zero
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: the 0 in 120Ω is drawn as a small filled blob; read as 120, not 12. The 5V source sits directly across the 24Ω/36Ω node (+ at the top).
+V1 n1 0 12
+R1 n1 n2 120
+R2 n2 0 24
+R3 n2 0 36
+V2 n2 0 5

@@ -1,0 +1,20 @@
+* id: c30
+* tier: hard
+* split: test
+* tags: missing_value, large, diagonal_component, battery_symbol, current_source, arrow_direction, diode, inductor, several_grounds, value_1M_mega, node_labels
+* mistake: missing_value
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/); dark fabric at the edges
+* notes: the diagonal resistor R3 has no value on the page (an accidental omission, labelled as drawn). 12V is overwritten. 1M touches the page edge.
+V1 n1 0 12
+R1 n1 n2 1k
+R2 n2 0 10k
+D1 n2 n3
+C1 n3 0 47u
+R3 n3 n4 ?
+C2 n4 0 100n
+I1 0 n4 0.5m
+L1 n4 n5 10m
+R4 n5 0 470
+R5 n5 out 4.7k
+C3 out 0 1n
+R6 out 0 1Meg

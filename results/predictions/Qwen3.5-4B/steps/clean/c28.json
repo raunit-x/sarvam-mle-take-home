@@ -1,0 +1,11 @@
+{
+ "id": "c28",
+ "key": "62dc4958322810ea",
+ "input_tokens": 1076,
+ "output": "### Step 1: Component List\n\n1. **Voltage Source (10V)**: Connected between ground (node 0) and node 1.\n2. **Resistor (1kΩ)**: Connected between node 1 and node 2.\n3. **Resistor (2.2kΩ)**: Connected between node 2 and ground (node 0).\n4. **Resistor (3.3kΩ)**: Connected between node 2 and node 3.\n5. **Current Source (1mA)**: Connected between node 3 and ground (node 0), with the arrow pointing upwards.\n6. **Resistor (4.7kΩ)**: Connected between node 3 and node 4.\n7. **Resistor (2kΩ)**: Connected between node 2 and node 4.\n8. **Resistor (6.8kΩ)**: Connected between node 4 and ground (node 0).\n9. **Resistor (1kΩ)**: Connected between node 4 and node 5.\n10. **Voltage Source (5V)**: Connected between node 5 and ground (node 0), with the positive terminal at node 5.\n\n### Step 2: SPICE Netlist\n\n```\nV1 1 0 10\nR1 1 2 1k\nR2 2 0 2.2k\nR3 2 3 3.3k\nI1 3 0 1mA\nR4 3 4 4.7k\nR5 2 4 2k\nR6 4 0 6.8k\nR7 4 5 1k\nV2 5 0 5\n```\n",
+ "tokens": 384,
+ "truncated": false,
+ "seconds": 35.8,
+ "dtype": "float16",
+ "batch": 5
+}

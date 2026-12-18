@@ -1,0 +1,9 @@
+* id: c01
+* tier: easy
+* split: test
+* tags: baseline, single_loop, units_written
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: source drawn as two-plate symbol with +/- marked; long plate is +
+V1 n1 0 5
+R1 n1 0 1k

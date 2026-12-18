@@ -1,0 +1,8 @@
+{
+ "id": "c32",
+ "key": "72325eb99eb8fb64",
+ "output": "```\nV1 1 0 5\nL1 1 0 1m\nR1 1 2 1k\nR2 2 0 2.2k\nC1 2 0 100n\n```\n",
+ "tokens": 59,
+ "truncated": false,
+ "seconds": 8.1
+}

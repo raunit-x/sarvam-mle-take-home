@@ -1,0 +1,9 @@
+{
+ "id": "c28",
+ "key": "34a8692da9f3e201",
+ "input_tokens": 1366,
+ "output": "**Step 1: List every component**\n\n1.  **Voltage Source 1:** + terminal connected to node A, - terminal connected to ground (implied by the bottom wire). Value: 10V.\n2.  **Resistor 1 (Top left):** Connected between node A and node B. Value: 1k.\n3.  **Resistor 2 (Bottom left):** Connected between node B and ground. Value: 2.2k.\n4.  **Resistor 3 (Middle left):** Connected between node B and node C. Value: 3.3k.\n5.  **Resistor 4 (Top center):** Connected between node C and node D. Value: 2k.\n6.  **Resistor 5 (Middle center):** Connected between node C and node E. Value: 4.7k.\n7.  **Current Source:** An arrow pointing upwards from node E to ground. Value: 1mA.\n8.  **Resistor 6 (Top right):** Connected between node D and node F. Value: 1k.\n9.  **Resistor 7 (Bottom right):** Connected between node F and node G. Value: 6.8k.\n10. **Voltage Source 2:** + terminal connected to node G, - terminal connected to ground. Value: 5V.\n\n*Note: The circuit drawing implies a ground connection at the bottom wire, which we will designate as node 0.*\n\n**Step 2: Write the final netlist**\n\n```spice\nV1 A 0 10\nR1 A B 1k\nR2 B 0 2.2k\nR3 B C 3.3k\nR4 C D 2k\nR5 C E 4.7k\nI1 E 0 1m\nR6 D F 1k\nR7 F G 6.8k\nV2 G 0 5\n```",
+ "tokens": 436,
+ "truncated": false,
+ "seconds": 24.8
+}

@@ -1,0 +1,13 @@
+* id: c22
+* tier: medium
+* split: test
+* tags: series_parallel, three_parallel, value_placement, inductor, units_written
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: 2kΩ then (3kΩ || 2kΩ || 4kΩ), returning through 10mH. The middle 2kΩ label sits between the 3kΩ and middle resistors; assigned to the middle one. Used for the value-placement slot.
+V1 n1 0 12
+R1 n1 n2 2k
+R2 n2 n3 3k
+R3 n2 n3 2k
+R4 n2 n3 4k
+L1 n3 0 10m

@@ -1,0 +1,9 @@
+{
+ "id": "c12",
+ "key": "0dfc877753a259ca",
+ "input_tokens": 1045,
+ "output": "```\nV1 1 0 5\nR1 1 2 1k\nC1 2 0 100n\nR2 2 3 2.2k\nC2 3 0 220p\n```",
+ "tokens": 59,
+ "truncated": false,
+ "seconds": 7.8
+}

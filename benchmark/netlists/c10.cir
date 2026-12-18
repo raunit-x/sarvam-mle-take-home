@@ -1,0 +1,10 @@
+* id: c10
+* tier: easy
+* split: test
+* tags: series_rc, rotated_photo, pencil, units_written
+* mistake: none
+* photo: rotated 90 degrees (kept on purpose), lined paper, pencil, indoor light
+* notes: source - at the ground-wire side, + toward the resistor
+V1 n1 0 6
+R1 n1 n2 5k
+C1 n2 0 2u

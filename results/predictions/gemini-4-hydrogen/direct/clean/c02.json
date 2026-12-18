@@ -1,0 +1,11 @@
+{
+ "id": "c02",
+ "key": "cd7a0067bd425a00",
+ "output": "```\nV1 1 0 12\nR1 1 0 10k\nR2 0 0 4.7k\n```",
+ "tokens": 2463,
+ "input_tokens": 1359,
+ "reasoning_tokens": 2426,
+ "truncated": false,
+ "seconds": 13.3,
+ "served_model": "gemini-4-hydrogen"
+}

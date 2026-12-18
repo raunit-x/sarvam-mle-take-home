@@ -1,0 +1,13 @@
+* id: c23
+* tier: hard
+* split: test
+* tags: wheatstone_bridge, diagonal_component, decimal_value
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; shot sideways, rotated upright in software (original in unused_photos/originals/)
+* notes: redrawn so that the decimal point in 3.3k is clear. Part of another drawing shows at the page edge.
+V1 top 0 10
+R1 top l 1k
+R2 top r 2.2k
+R3 l r 10k
+R4 l 0 3.3k
+R5 r 0 4.7k

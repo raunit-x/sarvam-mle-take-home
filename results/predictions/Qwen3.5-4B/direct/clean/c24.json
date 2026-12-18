@@ -1,0 +1,8 @@
+{
+ "id": "c24",
+ "key": "9d591d13e8dcebeb",
+ "output": "```\nV1 1 0 8V\nR1 1 2 2k\nR2 2 0 2k\nR3 2 3 1k\nR4 3 4 1k\nR5 4 0 2k\nR6 4 5 10k\nR7 5 0 100n\n```\n",
+ "tokens": 89,
+ "truncated": false,
+ "seconds": 10.8
+}

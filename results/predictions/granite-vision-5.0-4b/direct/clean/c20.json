@@ -1,0 +1,9 @@
+{
+ "id": "c20",
+ "key": "f548ae168ce7cb32",
+ "input_tokens": 1231,
+ "output": "V1 0 1 15V\nR1 1 2 1k\nC1 2 0 12uF",
+ "tokens": 31,
+ "truncated": false,
+ "seconds": 10.0
+}

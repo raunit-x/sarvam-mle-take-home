@@ -1,0 +1,11 @@
+{
+ "id": "c12",
+ "key": "c45163758bbe87ae",
+ "output": "```spice\nV1 1 0 5\nR1 1 a 1k\nC1 a 0 100n\nR2 a b 2.2k\nC2 b 0 220p\n```",
+ "tokens": 614,
+ "input_tokens": 1359,
+ "reasoning_tokens": 559,
+ "truncated": false,
+ "seconds": 5.0,
+ "served_model": "gemini-4-hydrogen"
+}

@@ -1,0 +1,12 @@
+* id: c12
+* tier: medium
+* split: dev
+* tags: rc_ladder, repeated_structure, iec_resistor, pencil, round_source, node_labels, value_nano, value_pico, decimal_value
+* mistake: none
+* photo: top-down, lined paper, pencil, indoor light; shot sideways, rotated upright in software (original in unused_photos/originals/); dark fabric at the bottom, show-through from the other side
+* notes: both resistors are IEC boxes; the printed ruled line runs through them and is not a wire.
+V1 n1 0 5
+R1 n1 a 1k
+C1 a 0 100n
+R2 a b 2.2k
+C2 b 0 220p

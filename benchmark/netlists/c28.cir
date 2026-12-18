@@ -1,0 +1,17 @@
+* id: c28
+* tier: hard
+* split: dev
+* tags: two_voltage_sources, current_source, arrow_direction, source_upside_down, several_grounds, dense
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/)
+* notes: the 5V source has + at the bottom (ground side). Arrow up: the 1mA source feeds the 3.3k/4.7k node.
+V1 n1 0 10
+R1 n1 n2 1k
+R2 n2 0 2.2k
+R3 n2 n3 3.3k
+I1 0 n3 1m
+R4 n3 n4 4.7k
+R5 n2 n4 2k
+R6 n4 0 6.8k
+R7 n4 n5 1k
+V2 0 n5 5

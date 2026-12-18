@@ -1,0 +1,11 @@
+{
+ "id": "c32",
+ "key": "663d7828536a7850",
+ "output": "```spice\nV1 1 0 5\nL1 1 0 10m\nR1 1 out 1k\nR2 out 0 2.2k\nC1 out 0 100n\n```",
+ "tokens": 488,
+ "input_tokens": 1359,
+ "reasoning_tokens": 432,
+ "truncated": false,
+ "seconds": 4.8,
+ "served_model": "gemini-4-hydrogen"
+}

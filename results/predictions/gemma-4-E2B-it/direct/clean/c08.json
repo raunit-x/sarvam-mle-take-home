@@ -1,0 +1,9 @@
+{
+ "id": "c08",
+ "key": "9081b7a3de5cf007",
+ "input_tokens": 1335,
+ "output": "```spice\nV1 1 0 9V\nR1 1 2 1M\n```",
+ "tokens": 25,
+ "truncated": false,
+ "seconds": 4.4
+}

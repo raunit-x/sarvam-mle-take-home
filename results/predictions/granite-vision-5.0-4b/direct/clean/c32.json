@@ -1,0 +1,9 @@
+{
+ "id": "c32",
+ "key": "df5cec983654fb3c",
+ "input_tokens": 1231,
+ "output": "V1 0 1 5\nR1 1 2 1k\nL1 2 3 1mH\nR2 3 4 2.2k\nI1 4 0 Ioon",
+ "tokens": 51,
+ "truncated": false,
+ "seconds": 16.6
+}

@@ -1,0 +1,12 @@
+* id: c32
+* tier: medium
+* split: dev
+* tags: inductor_across_source, inductor, round_source, node_labels
+* mistake: inductor_across_source
+* photo: top-down, lined paper, blue pen, indoor light, show-through from the other side
+* notes: 10mH sits directly across the 5V source, a short at DC
+V1 n1 0 5
+L1 n1 0 10m
+R1 n1 out 1k
+R2 out 0 2.2k
+C1 out 0 100n

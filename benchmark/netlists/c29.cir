@@ -1,0 +1,17 @@
+* id: c29
+* tier: hard
+* split: test
+* tags: diode_bridge, diode, diagonal_component, floating_source, several_grounds, part_names, node_labels
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/)
+* notes: hairline pen gap just below the bottom bridge dot, read as connected. Second capacitor is 10u; the tail of the µ touches the 0.
+V1 n1 n4 10
+R1 n1 n2 10
+D1 n2 n3
+D2 n4 n3
+D3 0 n4
+D4 0 n2
+C1 n3 0 100u
+R2 n3 out 100
+C2 out 0 10u
+R3 out 0 1k

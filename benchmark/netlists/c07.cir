@@ -1,0 +1,10 @@
+* id: c07
+* tier: easy
+* split: test
+* tags: diode, diode_forward
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: diode triangle points down: anode at the resistor, cathode at ground. The letter D beside it is the part label.
+V1 n1 0 5
+R1 n1 n2 330
+D1 n2 0

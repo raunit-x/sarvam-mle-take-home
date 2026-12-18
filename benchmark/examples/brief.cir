@@ -1,0 +1,11 @@
+* id: brief
+* tier: easy
+* split: example
+* tags: rc_lowpass, node_labels
+* mistake: none
+* photo: from the assignment PDF
+* notes: the example circuit in the brief; shows the file format
+V1 in 0 10
+R1 in out 1k
+R2 out 0 2k
+C1 out 0 100n

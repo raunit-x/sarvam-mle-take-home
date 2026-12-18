@@ -1,0 +1,11 @@
+* id: c16
+* tier: medium
+* split: dev
+* tags: series_rlc, inductor, value_milli, value_nano, three_suffixes
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/)
+* notes: source drawn horizontally at the bottom, + on the left
+V1 n1 0 2
+R1 n1 n2 30k
+L1 n2 n3 4.7m
+C1 n3 0 220n

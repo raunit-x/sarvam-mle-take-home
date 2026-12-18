@@ -1,0 +1,9 @@
+{
+ "id": "c28",
+ "key": "d74f5202c4abe88a",
+ "input_tokens": 1252,
+ "output": "1. Component list:\n- R1: 1k, node1 to node2\n- R2: 2k, node2 to node3\n- R3: 3.3k, node3 to node4\n- R4: 4.7k, node4 to node5\n- R5: 1k, node5 to node6\n- R6: 6.8k, node6 to node7\n- V1: 10V, node1 to ground\n- V2: 5V, node7 to ground\n- I1: 1mA, node4 to node5\n\n2. SPICE netlist:\n```\nR1 1 2 1k\nR2 2 3 2k\nR3 3 4 3.3k\nR4 4 5 4.7k\nR5 5 6 1k\nR6 6 7 6.8k\nV1 1 0 10V\nV2 7 0 5V\nI1 4 5 1mA\n```",
+ "tokens": 242,
+ "truncated": false,
+ "seconds": 21.5
+}

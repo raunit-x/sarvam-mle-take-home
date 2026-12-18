@@ -1,0 +1,10 @@
+* id: c04
+* tier: easy
+* split: dev
+* tags: capacitor, value_micro_symbol, parallel_rc
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; shot sideways, rotated upright in software (original in unused_photos/)
+* notes: drawn as V || R || C, not the planned series-R low-pass. 1µF written with the µ symbol.
+V1 n1 0 5
+R1 n1 0 10k
+C1 n1 0 1u

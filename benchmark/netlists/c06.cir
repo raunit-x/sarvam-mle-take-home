@@ -1,0 +1,9 @@
+* id: c06
+* tier: easy
+* split: test
+* tags: current_source, arrow_direction, units_written, unusual_value
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: arrow points up: current leaves the source at the top node. 3A is as written (large on purpose).
+I1 0 n1 3
+R1 n1 0 2k

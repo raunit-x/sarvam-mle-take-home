@@ -1,0 +1,12 @@
+* id: c11
+* tier: medium
+* split: test
+* tags: series_parallel, capacitor, value_nano, units_written
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light, dark fabric at the bottom edge
+* notes: 12Ω then (14Ω || 36Ω), then 5nF to ground. The capacitor letter looks like n or µ; it is n (confirmed by the drawer).
+V1 n1 0 3
+R1 n1 n2 12
+R2 n2 n3 14
+R3 n2 n3 36
+C1 n3 0 5n

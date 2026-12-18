@@ -1,0 +1,13 @@
+* id: c35
+* tier: medium
+* split: test
+* tags: floating_node, round_source, value_nano
+* mistake: floating_node
+* photo: top-down, lined paper, blue pen, indoor light
+* notes: both ends of the 4.7k branch reach the rest of the circuit only through capacitors, so n3 and n4 have no DC path to ground
+V1 n1 0 10
+R1 n1 n2 1k
+R2 n2 0 2k
+C1 n2 n3 100n
+R3 n3 n4 4.7k
+C2 n4 0 10n

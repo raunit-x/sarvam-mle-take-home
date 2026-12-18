@@ -1,0 +1,11 @@
+{
+ "id": "c24",
+ "key": "dec4952bebebb9b8",
+ "output": "```\nV1 Vref 0 8\nR1 Vref n1 2k\nR2 n1 0 2k\nR3 n1 n2 1k\nR4 n2 0 2k\nR5 n2 out 1k\nR6 Vref out 2k\nR7 out 0 10k\nC1 out 0 100n\n```",
+ "tokens": 1633,
+ "input_tokens": 1359,
+ "reasoning_tokens": 1541,
+ "truncated": false,
+ "seconds": 13.5,
+ "served_model": "gemini-4-neon"
+}

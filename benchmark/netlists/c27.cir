@@ -1,0 +1,17 @@
+* id: c27
+* tier: hard
+* split: test
+* tags: filter_ladder, inductor, value_pico, value_nano, value_micro_symbol, value_1M_mega, node_labels
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/); slight tilt, dark fabric below the page
+* notes: 1MΩ means mega, written 1Meg. Last capacitor is 220p (small 0).
+V1 n1 0 5
+R1 n1 n2 50
+C1 n2 0 10n
+L1 n2 n3 1m
+C2 n3 0 22n
+R2 n3 n4 1k
+C3 n4 0 4.7n
+L2 n4 out 470u
+C4 out 0 220p
+R3 out 0 1Meg

@@ -1,0 +1,9 @@
+{
+ "id": "c28",
+ "key": "dbcf7a95f5599c70",
+ "input_tokens": 1335,
+ "output": "```spice\nV1 + 10V 0\nV2 5V 0\nR1 1 2 1k\nR2 1 3 3.3k\nR3 3 4 4.7k\nR4 4 5 1k\nR5 5 0 6.8k\nR6 1 0 2.2k\nI1 0 4 1mA\nC1 1 0 2k\nC2 3 0 2k\n```",
+ "tokens": 121,
+ "truncated": false,
+ "seconds": 8.8
+}

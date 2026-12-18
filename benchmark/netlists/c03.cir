@@ -1,0 +1,10 @@
+* id: c03
+* tier: easy
+* split: test
+* tags: parallel, units_written, point_labels
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; shot sideways, rotated upright in software (lossless content, original in unused_photos/)
+* notes: A and B are points on one wire, so one node (named a). C and D are on the ground wire, so node 0. Labels mark points, not separate nets.
+V1 a 0 9
+R1 a 0 220
+R2 a 0 330

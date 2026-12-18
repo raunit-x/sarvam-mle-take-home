@@ -1,0 +1,11 @@
+* id: c19
+* tier: medium
+* split: test
+* tags: source_upside_down, parallel_lc, inductor, value_nano, units_written
+* mistake: none
+* photo: top-down, lined paper, blue pen, indoor light; drawn sideways on the page, rotated upright in software (original in unused_photos/originals/)
+* notes: source has + at the bottom and - at the top (ground side). 1kΩ runs from ground to the L||C node; the source + feeds the bottom of L||C. Inductor is 20mH; the small 0 is easy to miss.
+V1 n2 0 12
+R1 0 n1 1k
+L1 n1 n2 20m
+C1 n1 n2 350n

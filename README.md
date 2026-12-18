@@ -46,7 +46,7 @@ pie showData title 13 wrong answers on test, trained model
 | Source flipped | c10, c19, c22 | + and − swapped. The only 2 test photos training lost are both flipped sources |
 | Misread value | c17 | 1200 read as 12.00 |
 
-## 1. Benchmark
+## 1. Benchmark and baselines
 
 ```mermaid
 flowchart LR
@@ -59,6 +59,19 @@ flowchart LR
 | Drawn | Untrained Qwen | Trained |
 |---|---|---|
 | `C1 0 0 12u` | `C1 2 0 12u` (short removed) | `C1 0 0 12u` |
+
+**Baselines on the dev photos** (fully correct means the same circuit as the label; see [Scoring](#2-scoring)):
+
+| Model | Dev photos fully correct (of 10) | Typical tokens per answer |
+|---|---|---|
+| Gemini 4 Neon / Hydrogen | 10 / 9 (both 30/30 on test) | 1,000 to 3,300 |
+| **Qwen3.5-4B, thinking first** | **6** | ~7,200 |
+| **Qwen3.5-4B, answering directly** | **4** | ~65 |
+| Gemma 4 E2B, Granite Vision 5.0 4B, Molmo3-4B | 1 at best | 55 to 620 |
+
+- **Gemini shows the photos are readable,** so failures are the model's, not the benchmark's.
+- **Small models read the parts but guess the wiring:** untrained Qwen scores 0.90 on parts and 0.51 on wiring on test.
+- **We train Qwen answering directly.** Thinking scores higher but costs about 100 times the tokens, and RL samples many answers.
 
 ## 2. Scoring
 
@@ -78,20 +91,7 @@ flowchart LR
 - **Parts and wiring:** overlap scores (F1), for diagnosis. Parts compares type and value. Wiring compares what touches each node.
 - **Why not simulate and compare voltages?** Different circuits give the same voltages, and ngspice prints numbers even for some broken circuits.
 
-## 3. Baselines
-
-| Dev photos (10) | Fully correct | Typical tokens per answer |
-|---|---|---|
-| Gemini 4 Neon / Hydrogen | 10 / 9 (both 30/30 on test) | 1,000 to 3,300 |
-| **Qwen3.5-4B, thinking first** | **6** | ~7,200 |
-| **Qwen3.5-4B, answering directly** | **4** | ~65 |
-| Gemma 4 E2B, Granite Vision 5.0 4B, Molmo3-4B | 1 at best | 55 to 620 |
-
-- **Gemini shows the photos are readable,** so failures are the model's, not the benchmark's.
-- **Small models read the parts but guess the wiring:** untrained Qwen scores 0.90 on parts and 0.51 on wiring on test.
-- **We train Qwen answering directly.** Thinking scores higher but costs about 100 times the tokens, and RL samples many answers.
-
-## 4. Training
+## 3. Training
 
 ```mermaid
 flowchart TD
@@ -117,7 +117,7 @@ flowchart TD
 - **More realistic drawings did not help on real photos.** The gap is reading wiring, not how drawings look.
 - **GRPO barely moved:** training reward 0.56 → 0.58. With 2 drawings a step, little signal, and a group of four equal scores teaches nothing.
 
-## 5. Reward and reward hacking
+## 4. Reward and reward hacking
 
 ```mermaid
 flowchart LR
@@ -142,7 +142,7 @@ Scripted cheats, averaged over the 40 labels (no model involved):
 
 **The audit found a blind spot.** With values ignored in wiring, two resistors trading places earned the full 0.5 in 26 of 40 circuits. Adding the value-aware half cut that to 0.25 to 0.43. It never occurred in 160 real answers, and the GRPO run above used the first version. Scripts only cover cheats we thought of, so training also logs extra `?` values, extra parts and repairs. **Judge by the exact-match rate, not the reward.**
 
-## 6. Further work
+## 5. Further work
 
 | Next run | Settles |
 |---|---|

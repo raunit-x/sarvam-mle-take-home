@@ -40,14 +40,19 @@ We train a LoRA adapter (rank 16) on the language part and keep the vision part 
 
 ## Next, in order
 
-| Run | Settles | Time (estimate) |
-|---|---|---|
-| Classic drawings again, on the same GPU | Whether style or machine made the first model better | 30 min |
-| GRPO from the first model, 300 steps | Whether RL helps from our best model, given enough steps | 4 to 5 h |
-| The same, dividing advantages by the group's spread | Our one untested GRPO choice | 4 to 5 h |
-| DPO in rounds, same start and cost | Whether right-against-wrong pairs beat GRPO | 3 h |
-| 2,400 drawings aimed at the failures | Whether more, better-aimed data helps | 1.5 h |
-| Each winner 3 times, then once on test | Whether the gains beat run-to-run noise | Doubles the total |
+Times are estimates from our measured step times.
+
+```mermaid
+flowchart TD
+    A["Classic drawings again, on the same GPU<br/>30 min"] --> B{"Still beats<br/>notebook drawings?"}
+    B -->|yes| C["Build on classic"]
+    B -->|no| D["Build on notebook"]
+    C & D --> E["GRPO from the best model, 300 steps<br/>4 to 5 h"]
+    E --> F["Same, push divided by the group's spread<br/>4 to 5 h"]
+    E --> G["DPO in rounds, same start and cost<br/>3 h"]
+    F & G --> H["2,400 drawings aimed at the 13 failures<br/>1.5 h"]
+    H --> I["Each winner 3 times, then test once"]
+```
 
 One change at a time, so each gain has a known cause. With much more compute: real photos, then unfreezing vision, then short reasoning before the answer.
 

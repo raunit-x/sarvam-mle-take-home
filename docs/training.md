@@ -90,6 +90,23 @@ Training experiments use it by default. Every checkpoint is scored on both style
 
 ## 3. Method: supervised first, then RL
 
+One GRPO step, as `circuitbench/train.py` runs it:
+
+```mermaid
+flowchart TD
+    D["New generated drawing"] --> S["Sample 4 answers<br/>temperature 1.0, up to 320 tokens"]
+    S --> R["Reward each answer"]
+    R --> T{"All 4 rewards equal?"}
+    T -->|yes| D
+    T -->|no| A["Push = reward − average of the 4"]
+    A --> L["Loss = − push × log-probability<br/>(mean per token)"]
+    L --> N{"2 drawings with signal?"}
+    N -->|no| D
+    N -->|yes| U["One update: lr 2e-5, clip 1.0, no KL"]
+```
+
+If 64 answers go by without 2 useful drawings, the step updates on what it found, or skips.
+
 **Step 1, supervised.** Show the correct netlist and raise its probability. This is the cheap way to
 teach the format, the symbols and how to trace wires. RL needs some good answers to reward, and the
 untrained model gets only 10% of synthetic circuits right.
@@ -116,6 +133,22 @@ Every 10 steps the state goes to a private Hugging Face repo, so a lost session 
 ### Experiments
 
 `circuitbench/experiments.py` lists them, and `train_on_colab.ipynb` runs them. Three were run; [Results](#results) has their scores.
+
+```mermaid
+flowchart LR
+    U["Untrained Qwen3.5-4B"] --> RP["real-photos ✗<br/>stopped after 2 of 5 folds"]
+    U --> S6["synthetic-600 ✓"]
+    U --> S24["synthetic-2400"]
+    U --> C6["classic-600"]
+    U --> RO["rl-only"]
+    S6 --> B{"Best supervised<br/>checkpoint"}
+    S24 -.-> B
+    C6 -.-> B
+    B --> RL["rl ✓<br/>GRPO, 100 steps"]
+    B --> DPO["dpo<br/>100 steps"]
+```
+
+✓ ran, ✗ stopped early, no mark: not run. Dotted lines: would compete for "best" had they run.
 
 | Experiment | Question | Training data |
 |---|---|---|
